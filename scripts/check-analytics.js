@@ -1,11 +1,12 @@
 const { app } = require("electron");
-const { createTransport } = require("../app/analytics");
+const { createTransport, configure } = require("../app/analytics");
+configure("G-TESTSTREAM1");
 const fs = require("node:fs"),
   path = require("node:path"),
   os = require("node:os");
 app.setPath(
   "userData",
-  fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-ga-test-")),
+  fs.mkdtempSync(path.join(os.tmpdir(), "zana-ga-test-")),
 );
 setTimeout(() => {
   console.error("No event captured");
@@ -20,7 +21,7 @@ app
         "Captured locally",
         body.includes("desktop_open"),
         body.includes("desktop_os"),
-        body.includes("G-HTC2XB1M3Q"),
+        body.includes("G-TESTSTREAM1"),
       );
       if (body.includes("desktop_open") && body.includes("desktop_os"))
         setTimeout(() => app.exit(0), 100);

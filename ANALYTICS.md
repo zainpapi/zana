@@ -1,6 +1,14 @@
-# Jiwa desktop measurement
+# Zana desktop measurement
 
-Jiwa uses a GA4 Web stream with a Google tag in a dedicated Electron session. The static page at `https://jiwa.invalid/` is served in memory. It is not a public site. Page views and advertising features are disabled in the tag configuration. Keep Enhanced Measurement off for this stream. The GitHub repository page does not run the tag.
+Usage analytics is **disabled** in this copy. The original GA4 stream ID was removed, so the toggle is hidden and no events leave the computer.
+
+To use your own analytics, create a GA4 Web stream and put its ID in `app/analytics.js`:
+
+```js
+const id = "G-XXXXXXXXXX";
+```
+
+Zana uses a GA4 Web stream with a Google tag in a dedicated Electron session. The static page at `https://zana.invalid/` is served in memory. It is not a public site. Page views and advertising features are disabled in the tag configuration. Keep Enhanced Measurement off for this stream. The GitHub repository page does not run the tag.
 
 ## Reading reports
 

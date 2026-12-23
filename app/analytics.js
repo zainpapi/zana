@@ -1,6 +1,10 @@
 const { randomUUID } = require("node:crypto");
-const id = "G-HTC2XB1M3Q";
-const origin = "https://jiwa.invalid/";
+// Optional usage analytics. Put your own GA4 Web stream id here to enable it.
+let id = "";
+function configure(next) {
+  id = next;
+}
+const origin = "https://zana.invalid/";
 const tag = "https://www.googletagmanager.com/gtag/js?id=" + id;
 const events = new Set([
   "desktop_open",
@@ -51,7 +55,7 @@ function allowed(url) {
 // The tag's entire document is static. No preload, app DOM, filesystem or user text.
 function page() {
   return new Response(
-    '<!doctype html><title>Jiwa Desktop</title><script async src="' +
+    '<!doctype html><title>Zana Desktop</title><script async src="' +
       tag +
       '"></script>',
     {
@@ -67,7 +71,7 @@ function page() {
 function createTransport(key, intercept) {
   const { session, BrowserWindow } = require("electron");
   const ses = session.fromPartition(
-    (intercept ? "test-" : "persist:jiwa-metrics-") + key,
+    (intercept ? "test-" : "persist:zana-metrics-") + key,
     { cache: false },
   );
   ses.setPermissionRequestHandler((_wc, _p, cb) => cb(false));
@@ -174,6 +178,7 @@ function analytics({
   };
   function start(saved) {
     if (
+      !id ||
       transport ||
       !["win32", "darwin"].includes(platform) ||
       !/^[a-f0-9-]{36}$/.test(saved?.key)
@@ -191,6 +196,7 @@ function analytics({
     timer.unref();
   }
   function toggle(enabled) {
+    if (!id) return;
     if (enabled === true && !transport) {
       const next = { key: randomUUID(), version };
       save(next);
@@ -211,10 +217,13 @@ function analytics({
     get enabled() {
       return !!transport;
     },
+    get supported() {
+      return !!id;
+    },
     end() {
       clearInterval(timer);
       send("desktop_close");
     },
   };
 }
-module.exports = { analytics, createTransport, allowed, payload };
+module.exports = { analytics, createTransport, allowed, payload, configure };

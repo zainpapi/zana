@@ -513,7 +513,7 @@ test("voice and typed routines use the same validated dispatcher", async () => {
     kind: "studio",
     op: "remember",
     name: "project",
-    text: "Jiwa",
+    text: "Zana",
   });
   assert.equal(
     await desk.performDesktop({
@@ -521,7 +521,7 @@ test("voice and typed routines use the same validated dispatcher", async () => {
       op: "recall",
       name: "project",
     }),
-    "Jiwa",
+    "Zana",
   );
   await assert.rejects(
     desk.performDesktop({

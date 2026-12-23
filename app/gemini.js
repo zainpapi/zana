@@ -426,7 +426,7 @@ class Gemini {
     turn.declined = declinedAction(raw);
     turn.possibleLaunch = null;
     turn.command =
-      /^(?:(?:please|jiwa|bhai|ab)[, ]+)*(?:open|click|press|close|switch|move|minimi[sz]e|maximi[sz]e|scroll|type|save|select|attach|send|arrange|launch|double[ -]click|right[ -]click)\s|(?:^|\s)(?:kholo|khol do|karo|kar do|kar de|खोलो|खोल दो|करो|कर दो|कर दे)[.!?।]*$/iu.test(
+      /^(?:(?:please|zana|bhai|ab)[, ]+)*(?:open|click|press|close|switch|move|minimi[sz]e|maximi[sz]e|scroll|type|save|select|attach|send|arrange|launch|double[ -]click|right[ -]click)\s|(?:^|\s)(?:kholo|khol do|karo|kar do|kar de|खोलो|खोल दो|करो|कर दो|कर दे)[.!?।]*$/iu.test(
         raw.trim(),
       );
     // Replace a partial match when the next piece of speech arrives.
@@ -780,7 +780,7 @@ class Gemini {
         this.deadline(turn);
         for (const message of this.wire.text(
           missingDesktop
-            ? "No action was sent. Call desktop once with a wait step for Jiwa to run the local request."
+            ? "No action was sent. Call desktop once with a wait step for Zana to run the local request."
             : missingWindow
               ? "No window action was sent. Call desktop once with the requested window step or ask a short question if blocked. Requested step: " +
                 JSON.stringify(turn.builtin)

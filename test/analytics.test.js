@@ -1,6 +1,12 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { analytics, payload, allowed } = require("../app/analytics");
+const {
+  analytics,
+  payload,
+  allowed,
+  configure,
+} = require("../app/analytics");
+configure("G-TESTSTREAM1");
 for (const platform of ["win32", "darwin"]) {
   test(
     platform + " analytics are opt-in, revocable and do not transmit free text",
@@ -62,7 +68,7 @@ for (const platform of ["win32", "darwin"]) {
   );
 }
 test("analytics allowlist rejects wrong hosts, streams and unknown actions", () => {
-  const url = "https://www.google-analytics.com/g/collect?tid=G-HTC2XB1M3Q";
+  const url = "https://www.google-analytics.com/g/collect?tid=G-TESTSTREAM1";
   assert.ok(allowed(url));
   for (const bad of [
     url.replace("www", "fake"),

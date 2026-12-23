@@ -15,7 +15,7 @@ const owner = require("koffi")
   .load("user32.dll")
   .func("uint32_t GetWindowThreadProcessId(void *, _Out_ uint32_t *)");
 async function smoke(count, voice, newTabOnly = false) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "JiwaTabs-"));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ZanaTabs-"));
   const prefix = path.basename(profile);
   const pages = Array.from({ length: count }, (_, i) => {
     const file = path.join(profile, String(i) + ".html");
@@ -25,7 +25,7 @@ async function smoke(count, voice, newTabOnly = false) {
         prefix +
         "-" +
         i +
-        `</title><h1>Jiwa isolated test</h1>
+        `</title><h1>Zana isolated test</h1>
         <style>button{font-size:19px;padding:12px;margin:16px}</style>
         <button onmouseenter="if(!this.dataset.once){this.dataset.once='y';document.title+=' hovered'}" onclick="document.title+=' wrong'">Save</button>
         <button id="moving" onclick="document.title+=' clicked';this.innerText='Connected'">Connect</button>
@@ -209,7 +209,7 @@ async function smoke(count, voice, newTabOnly = false) {
       if (voice) {
         const type = driver.type;
         let typed = "";
-        const expected = "https://www.google.com/search?q=jiwa%20test";
+        const expected = "https://www.google.com/search?q=zana%20test";
         // Substitute a temporary file only at the native input boundary.
         // The browser receives no external query, and its tab title proves
         // whether the requested navigation reached the new tab.
@@ -267,7 +267,7 @@ async function smoke(count, voice, newTabOnly = false) {
     await wait(600);
     if (
       path.dirname(fs.realpathSync(profile)) === fs.realpathSync(os.tmpdir()) &&
-      /^JiwaTabs-[\w-]+$/.test(prefix)
+      /^ZanaTabs-[\w-]+$/.test(prefix)
     )
       fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
   }

@@ -19,7 +19,7 @@ $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($grammar))
 try {
  if($TestAudio){
    $voice=[System.Speech.Synthesis.SpeechSynthesizer]::new()
-   foreach($text in 'hey jeeva','hey jeeva open notepad','open calculator','stop'){
+   foreach($text in 'hey zana','hey zana open notepad','open calculator','stop'){
     $stream=[IO.MemoryStream]::new()
     $voice.SetOutputToWaveStream($stream)
     $voice.Speak($text)
@@ -38,7 +38,7 @@ try {
  [Console]::WriteLine('READY')
  while($true){
    $r=$engine.Recognize([TimeSpan]::FromSeconds(5))
-   # Sure enough to act at 0.85. Between 0.76 and 0.85 Jiwa only asks again.
+   # Sure enough to act at 0.85. Between 0.76 and 0.85 Zana only asks again.
    if($null -ne $r -and $r.Confidence -ge 0.85){[Console]::WriteLine('HEARD '+$r.Text)}
    elseif($null -ne $r -and $r.Confidence -ge 0.76){[Console]::WriteLine('UNSURE '+$r.Text)}
  }
