@@ -12,12 +12,12 @@ const markWidth = { wave: 20, dots: 18, check: 12, mute: 14 };
 // The right side, in points: its edges and ×, then the mark and its gap.
 const CLOSE = 6 + 18 + 7;
 const GAP = 6;
-window.zanaIsland.onSizes((next) => {
+window.zainIsland.onSizes((next) => {
   sizes = next;
   for (const [name, value] of Object.entries(next))
     document.documentElement.style.setProperty("--" + name, value + "px");
 });
-// The left side holds Zana's mark and the word: as wide as the word needs,
+// The left side holds Zain's mark and the word: as wide as the word needs,
 // within the room the window has. The row under the notch wants a bit more.
 function leftWidth(text, tall) {
   const measure = $("measure");
@@ -26,12 +26,12 @@ function leftWidth(text, tall) {
   const width = 12 + 14 + 6 + words + 12;
   return Math.min(sizes["left-max"] || 150, Math.max(tall ? 112 : 92, width));
 }
-window.zanaIsland.onView((view) => {
+window.zainIsland.onView((view) => {
   if (!view) {
     shown = false;
     island.className = "closed";
     wave.stop();
-    window.zanaIsland.mouse(false);
+    window.zainIsland.mouse(false);
     return;
   }
   const changed = shown && label.textContent !== view.label;
@@ -68,11 +68,11 @@ window.zanaIsland.onView((view) => {
     }),
   );
 });
-window.zanaIsland.onLevel((level) => wave.set(level));
-island.onmouseenter = () => shown && window.zanaIsland.mouse(true);
-island.onmouseleave = () => window.zanaIsland.mouse(false);
+window.zainIsland.onLevel((level) => wave.set(level));
+island.onmouseenter = () => shown && window.zainIsland.mouse(true);
+island.onmouseleave = () => window.zainIsland.mouse(false);
 $("close").onclick = (e) => {
   e.stopPropagation();
-  window.zanaIsland.close();
+  window.zainIsland.close();
 };
-island.onclick = () => shown && window.zanaIsland.open();
+island.onclick = () => shown && window.zainIsland.open();

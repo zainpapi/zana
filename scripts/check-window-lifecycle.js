@@ -1,4 +1,4 @@
-// Windows integration check. Use an isolated Zana profile, no microphone,
+// Windows integration check. Use an isolated Zain profile, no microphone,
 // updates or external browser. Exercise the actual Electron shutdown path.
 const { app, BrowserWindow, dialog, shell } = require("electron");
 const assert = require("node:assert/strict");
@@ -20,7 +20,7 @@ if (checkBar) {
     return true;
   };
 }
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), "zana-window-test-"));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "zain-window-test-"));
 app.setPath("userData", profile);
 fs.writeFileSync(
   path.join(profile, "preferences.json"),
@@ -32,7 +32,7 @@ fs.writeFileSync(
     show: login ? "dock" : "both",
   }),
 );
-fs.writeFileSync(path.join(profile, "zana-sound.txt"), "off");
+fs.writeFileSync(path.join(profile, "zain-sound.txt"), "off");
 for (const key of Object.keys(process.env)) {
   if (/API_KEY|^OPENSKY_/.test(key)) delete process.env[key];
 }
@@ -53,17 +53,17 @@ app.on("will-quit", () => {
 });
 app.on("quit", () => {
   if (!quitting || !requested || windows().length) process.exitCode = 1;
-  else console.log("Normal Zana shutdown verified");
+  else console.log("Normal Zain shutdown verified");
 });
 setTimeout(
-  () => fail("Zana failed to exit after closing the dashboard"),
+  () => fail("Zain failed to exit after closing the dashboard"),
   12000,
 ).unref();
 require("../app/main");
 (async () => {
   let dashboard;
   for (let i = 0; i < 100; i++) {
-    dashboard = windows().find((win) => page(win) === "zana.html");
+    dashboard = windows().find((win) => page(win) === "zain.html");
     if (
       dashboard &&
       !dashboard.webContents.isLoading() &&
@@ -76,11 +76,11 @@ require("../app/main");
   await wait(250);
   const checkWindows = () => {
     const names = windows().map((w) => page(w) || "(empty)");
-    console.log("Zana windows", names);
-    assert.equal(names.filter((n) => n === "zana.html").length, 1);
+    console.log("Zain windows", names);
+    assert.equal(names.filter((n) => n === "zain.html").length, 1);
     assert.ok(
       names.every((n) =>
-        ["zana.html", "pulse.html", "bar.html", "overlay.html"].includes(n),
+        ["zain.html", "pulse.html", "bar.html", "overlay.html"].includes(n),
       ),
       "An extra taskbar window was created",
     );
@@ -144,7 +144,7 @@ require("../app/main");
       );
       checkWindows();
     }
-    // Reopening Zana uses the existing window.
+    // Reopening Zain uses the existing window.
     dashboard.minimize();
     await wait(180);
     app.emit("second-instance", {}, [], "", { waylandOnly: false });

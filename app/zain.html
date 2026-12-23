@@ -6,8 +6,8 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; object-src 'none'"
     />
-    <title>Zana</title>
-    <link rel="stylesheet" href="zana.css" />
+    <title>Zain</title>
+    <link rel="stylesheet" href="zain.css" />
   </head>
   <body>
     <aside>
@@ -19,7 +19,7 @@
             d="M1 27 13 4Q16 -1 19 4L31 27 17 21 10 25 16 11 7 27Z"
           />
           <circle fill="currentColor" cx="16" cy="27" r="2" /></svg
-        >Zana</strong
+        >Zain</strong
       >
       <nav>
         <button data-tab="home" class="selected">
@@ -100,7 +100,7 @@
           <form>
             <input
               id="prompt"
-              placeholder="Tell Zana what to do…"
+              placeholder="Tell Zain what to do…"
               aria-label="Command"
               maxlength="5000"
               autocomplete="off"
@@ -123,7 +123,7 @@
             </button>
           </div>
           <button class="wake" data-start data-windows>
-            Enable “Hey Zana”
+            Enable “Hey Zain”
           </button>
         </div>
         <footer>
@@ -133,7 +133,7 @@
       </section>
       <section id="voice" hidden>
         <h1>Voice</h1>
-        <p>Wake Zana once, then give follow-up commands.</p>
+        <p>Wake Zain once, then give follow-up commands.</p>
         <article>
           <h3>Microphone check</h3>
           <p>
@@ -158,7 +158,7 @@
           <p id="micResult" role="status"></p>
           <p data-windows>
             Live voice and the test use this input. Local dictation and “Hey
-            Zana” use the Windows default.
+            Zain” use the Windows default.
           </p>
           <button data-windows data-op="micPrivacy">Microphone privacy</button>
           <button data-windows data-op="micSound">
@@ -176,7 +176,7 @@
           <label><input type="checkbox" id="smartMouse" /> Smart mouse</label>
           <p>
             Watch the pointer move to a named button. After a click, it returns
-            to where it started. Move the mouse to take over. Zana can also
+            to where it started. Move the mouse to take over. Zain can also
             check English labels at 2× zoom on this device. A match based only
             on a screenshot requires confirmation.
           </p>
@@ -192,17 +192,17 @@
             shortcuts</label
           >
           <p>
-            Double-tap Space to start or stop Zana. A live voice session shares
+            Double-tap Space to start or stop Zain. A live voice session shares
             your mic and screen. Tap once to mute or unmute the mic. Screen
             sharing continues while muted. Space also reaches the active app.
           </p>
         </article>
         <article data-windows>
-          <h3>Hey Zana</h3>
+          <h3>Hey Zain</h3>
           <p>
-            Windows listens locally in English (US). Say “Hey Zana” or “Hi
-            Zana”. A soft chime means Zana heard you. With AI voice, just talk
-            after the chime; Zana listens for Hey Zana again when the session
+            Windows listens locally in English (US). Say “Hey Zain” or “Hi
+            Zain”. A soft chime means Zain heard you. With AI voice, just talk
+            after the chime; Zain listens for Hey Zain again when the session
             ends.
           </p>
           <select id="mode" aria-label="Wake action">
@@ -210,7 +210,7 @@
             <option value="live">Start AI voice after wake</option>
           </select>
           <p id="modeInfo"></p>
-          <button class="primary" data-start>Enable “Hey Zana”</button>
+          <button class="primary" data-start>Enable “Hey Zain”</button>
         </article>
         <article data-windows>
           <h3>Local phrases</h3>
@@ -230,7 +230,7 @@
             replies</label
           >
           <label
-            ><input type="checkbox" id="sound" /> Play a soft chime when Zana
+            ><input type="checkbox" id="sound" /> Play a soft chime when Zain
             starts or stops listening and finishes a quick action</label
           >
         </article>
@@ -255,7 +255,7 @@
             with AI</label
           >
           <p>
-            Include open window titles and up to 30 minutes of Zana actions with
+            Include open window titles and up to 30 minutes of Zain actions with
             supported AI requests. Titles can contain private information.
             Switching this off clears recent desktop actions and stops sharing
             conversation memory.
@@ -268,7 +268,7 @@
             restart</label
           >
           <p>
-            Zana keeps up to 16 recent requests, short replies and app names for
+            Zain keeps up to 16 recent requests, short replies and app names for
             30 minutes in this session. Turn this on to start a new encrypted
             history on this device for up to seven days. Switching it off clears
             that history.
@@ -292,7 +292,7 @@
             actions</label
           >
           <p id="routineInfo">
-            Zana runs routine actions directly. A screenshot-only match still
+            Zain runs routine actions directly. A screenshot-only match still
             asks for confirmation. Press Esc to stop.
           </p>
           <div class="fileRow">
@@ -302,7 +302,7 @@
           </div>
           <small id="taskFile" role="status"></small>
         </article>
-        <p>Choose how Zana understands your screen.</p>
+        <p>Choose how Zain understands your screen.</p>
         <article>
           <small>Current connection</small>
           <h3 id="provider">Local commands</h3>
@@ -322,7 +322,7 @@
           <h3>Custom API</h3>
           <p>
             Use an OpenAI-compatible vision server with /models and
-            /chat/completions. Zana tests a sample picture first.
+            /chat/completions. Zain tests a sample picture first.
           </p>
           <button data-op="server">Connect server</button>
           <button id="copy">Copy Ollama URL</button>
@@ -434,15 +434,15 @@
       </section>
     </main>
     <dialog>
-      <h2>Enable Hey Zana?</h2>
+      <h2>Enable Hey Zain?</h2>
       <p id="consent"></p>
-      <p>Stop switches listening off. Closing Zana ends the session.</p>
+      <p>Stop switches listening off. Closing Zain ends the session.</p>
       <button id="cancel">Cancel</button>
       <button class="primary" id="allow">Enable microphone</button>
     </dialog>
     <div id="toast" hidden role="status"></div>
     <script src="mic-input.js"></script>
     <script src="mic-check.js"></script>
-    <script src="zana-view.js"></script>
+    <script src="zain-view.js"></script>
   </body>
 </html>

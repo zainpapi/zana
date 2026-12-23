@@ -138,7 +138,7 @@ test("browser media and reload requests need an explicit, complete intent", () =
     "resume",
     "mute",
     "stop",
-    "mute Zana",
+    "mute Zain",
     "video band karo",
     "don't play the video",
     "open a video",

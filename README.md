@@ -1,26 +1,26 @@
 <div align="center">
 
-<h1><img src="assets/icon.svg" width="46" align="middle" alt="" /> Zana</h1>
+<h1><img src="assets/icon.svg" width="46" align="middle" alt="" /> Zain</h1>
 
-**Bolo. Zana kar dega.**
+**Bolo. Zain kar dega.**
 
 Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
 [![Windows and macOS](https://img.shields.io/badge/OS-Windows%20%2B%20macOS-0e7490?style=flat-square)](#download)
 [![MIT license](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
 
-<img src="media/zana-demo.gif" width="840" alt="Zana opens Chrome, scrolls, chooses the right Review button, types and saves a trip note, moves the window left, saves a screenshot and opens a tab." />
+<img src="media/zain-demo.gif" width="840" alt="Zain opens Chrome, scrolls, chooses the right Review button, types and saves a trip note, moves the window left, saves a screenshot and opens a tab." />
 
-<sub>Zana v0.9.4 based on Jiwa v0.9.3</sub>
+<sub>Zain v0.9.5 based on Jiwa v0.9.3</sub>
 
 </div>
 
 ## Download
 
-[![Download Zana for Windows](https://img.shields.io/badge/Download-Windows-125bcb?style=for-the-badge)](https://github.com/zainpapi/zana/releases/latest/download/Zana-Windows-Setup.exe)
-[![Download Zana for Mac](https://img.shields.io/badge/Download-Mac%20%C2%B7%20Apple%20silicon-282d40?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/zainpapi/zana/releases/latest/download/Zana-Mac-AppleSilicon.dmg)
+[![Download Zain for Windows](https://img.shields.io/badge/Download-Windows-125bcb?style=for-the-badge)](https://github.com/zainpapi/zana/releases/latest/download/Zain-Windows-Setup.exe)
+[![Download Zain for Mac](https://img.shields.io/badge/Download-Mac%20%C2%B7%20Apple%20silicon-282d40?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/zainpapi/zana/releases/latest/download/Zain-Mac-AppleSilicon.dmg)
 
-[Windows portable ZIP](https://github.com/zainpapi/zana/releases/latest/download/Zana-Windows-Portable.zip) · [All releases](https://github.com/zainpapi/zana/releases) · [Installation & permissions](docs/guide.md#first-launch)
+[Windows portable ZIP](https://github.com/zainpapi/zana/releases/latest/download/Zain-Windows-Portable.zip) · [All releases](https://github.com/zainpapi/zana/releases) · [Installation & permissions](docs/guide.md#first-launch)
 
 <sub>Windows 10/11 x64 (unsigned) · Apple silicon Mac (not notarized). You must publish the first release before these links work.</sub>
 
@@ -30,15 +30,15 @@ Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 - **Point and click** — “Review button par mouse le jao.” → “Right wala.” → “Ab ispe click karo.”
 - **Take notes** — “Notepad kholo.” → “Type meeting at ten.”
 - **Arrange windows** — “Chrome aur Notepad side by side laga do.”
-- **Save a screenshot** — “Screenshot lo.” Find the PNG in `Pictures/Zana`.
+- **Save a screenshot** — “Screenshot lo.” Find the PNG in `Pictures/Zain`.
 
 **Ctrl + Space** toggles the floating bar. **Esc** stops the current task.
 
-## Set up Zana
+## Set up Zain
 
 | 1 · Connect a model | 2 · Enable voice on Windows |
 | --- | --- |
-| **Connections → Add API key** → **Choose model** | **Voice → Start AI voice after wake** → **Enable “Hey Zana”** |
+| **Connections → Add API key** → **Choose model** | **Voice → Start AI voice after wake** → **Enable “Hey Zain”** |
 
 Select your mic under **Voice → Audio input**. Click **Test microphone** and speak for six seconds. The test stays on your device.
 
@@ -62,8 +62,8 @@ On Mac, use the microphone or type on Home. See the [desktop guide](docs/guide.m
 
 - **Your API key stays on your computer.** It is encrypted with your operating system's secure storage and never leaves your machine except to talk to the AI provider you chose. It is never part of this repository.
 - **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start.
-- **"Hey Zana"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake Zana.
-- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zana acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want Zana to ask first.
+- **"Hey Zain"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake Zain.
+- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zain acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want Zain to ask first.
 - Live AI providers charge for usage. Check your provider's pricing.
 
 ## Build from source
@@ -72,17 +72,17 @@ You need [Node.js 22.13+](https://nodejs.org/) and Git.
 
 ```bash
 git clone https://github.com/zainpapi/zana.git
-cd zana
+cd zain
 npm ci
-npm start                    # run Zana in development
+npm start                    # run Zain in development
 npm test                     # run the tests
 npx electron-builder --win   # build the Windows installer into dist/
 ```
 
-See [Testing Zana](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.4` starts the [Windows and Mac release workflow](.github/workflows/release.yml).
+See [Testing Zain](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.5` starts the [Windows and Mac release workflow](.github/workflows/release.yml).
 
 ## Credits and license
 
-Zana is a renamed copy of [Jiwa](https://github.com/AryaBandhu/jiwa) by Aryabandhu and Yashu Developer. Jiwa is based in part on Opensky by Saad Kamal and Opensky contributors. Both projects use the MIT License. The original copyright lines stay in [LICENSE](LICENSE).
+Zain is a renamed copy of [Jiwa](https://github.com/AryaBandhu/jiwa) by Aryabandhu and Yashu Developer. Jiwa is based in part on Opensky by Saad Kamal and Opensky contributors. Both projects use the MIT License. The original copyright lines stay in [LICENSE](LICENSE).
 
 <sub>Released under the [MIT License](LICENSE).</sub>

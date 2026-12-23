@@ -52,9 +52,9 @@ test("a slow app is not called wrong while the old app is still in front", async
   assert.equal(result, null);
 });
 
-test("Zana itself, shared hosts and unknown fronts are not answers", async () => {
+test("Zain itself, shared hosts and unknown fronts are not answers", async () => {
   for (const front of [
-    win("Zana.exe"),
+    win("Zain.exe"),
     win("ApplicationFrameHost.exe"),
     win("explorer.exe"),
     null,
@@ -62,7 +62,7 @@ test("Zana itself, shared hosts and unknown fronts are not answers", async () =>
     const result = await checkOpened("chrome", {
       platform: "win32",
       front: sequence(front),
-      self: ["Zana.exe"],
+      self: ["Zain.exe"],
       ...clock(),
     });
     assert.equal(result, null, front?.id);
@@ -139,12 +139,12 @@ test("the AI is told to open only what was asked for", () => {
 
 test("an unsure wake phrase never runs, but stop still stops", () => {
   const s = new Listener();
-  assert.equal(s.doubt("Hey Zana, open Notepad"), "open notepad");
+  assert.equal(s.doubt("Hey Zain, open Notepad"), "open notepad");
   assert.equal(s.doubt("stop"), "stop");
   assert.equal(s.doubt("ruko"), "stop");
   // Without the wake words, or without a command, it is only noise.
   assert.equal(s.doubt("open notepad"), undefined);
-  assert.equal(s.doubt("hey zana"), undefined);
+  assert.equal(s.doubt("hey zain"), undefined);
   // Doubting never wakes the listener.
   assert.equal(s.until, 0);
 });

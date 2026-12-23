@@ -6,7 +6,7 @@ const fs = require("node:fs"),
   os = require("node:os");
 app.setPath(
   "userData",
-  fs.mkdtempSync(path.join(os.tmpdir(), "zana-ga-test-")),
+  fs.mkdtempSync(path.join(os.tmpdir(), "zain-ga-test-")),
 );
 setTimeout(() => {
   console.error("No event captured");

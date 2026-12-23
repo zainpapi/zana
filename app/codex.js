@@ -19,7 +19,7 @@ const { takeProviderEnvironment } = require("./providers");
 const { connectorPath, connectorReady } = require("./connector");
 
 function command() {
-  // Zana's own copy counts only with its tool helper. Without it, the
+  // Zain's own copy counts only with its tool helper. Without it, the
   // sign-in step fetches the package again.
   if (connectorReady()) return [connectorPath(), []];
   const win = process.platform === "win32";
@@ -229,7 +229,7 @@ class Subscription {
   }
   async start() {
     if (!(await this.server.account()))
-      throw Error("Sign in with ChatGPT in Zana Settings.");
+      throw Error("Sign in with ChatGPT in Zain Settings.");
     const { data } = await this.server.request("model/list");
     const models = require("./providers").codexModels(data);
     if (this.closed) return;

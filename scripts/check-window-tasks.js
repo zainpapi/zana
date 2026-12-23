@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   os = require("node:os");
 const assert = require("node:assert/strict");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "zana-window-test-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "zain-window-test-"));
 app.setPath("userData", tmp);
 app.on("window-all-closed", () => {});
 setTimeout(() => app.exit(2), 18000).unref();
@@ -14,11 +14,11 @@ app
     const w = new BrowserWindow({
       width: 650,
       height: 450,
-      title: "Zana test window",
+      title: "Zain test window",
       webPreferences: { sandbox: true },
     });
     await w.loadURL(
-      "data:text/html,<title>Zana window test</title><h1>Test attachment</h1><input type=file>",
+      "data:text/html,<title>Zain window test</title><h1>Test attachment</h1><input type=file>",
     );
     const lib = require("koffi").load("user32.dll");
     const owner = lib.func(
@@ -64,7 +64,7 @@ app
     const selected = dialog.showOpenDialog(w, {
       defaultPath: tmp,
       properties: ["openFile"],
-      title: "Zana test picker",
+      title: "Zain test picker",
     });
     await wait(1600);
     await windowsChooser()(file, signal);

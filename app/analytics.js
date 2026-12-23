@@ -4,7 +4,7 @@ let id = "";
 function configure(next) {
   id = next;
 }
-const origin = "https://zana.invalid/";
+const origin = "https://zain.invalid/";
 const tag = "https://www.googletagmanager.com/gtag/js?id=" + id;
 const events = new Set([
   "desktop_open",
@@ -55,7 +55,7 @@ function allowed(url) {
 // The tag's entire document is static. No preload, app DOM, filesystem or user text.
 function page() {
   return new Response(
-    '<!doctype html><title>Zana Desktop</title><script async src="' +
+    '<!doctype html><title>Zain Desktop</title><script async src="' +
       tag +
       '"></script>',
     {
@@ -71,7 +71,7 @@ function page() {
 function createTransport(key, intercept) {
   const { session, BrowserWindow } = require("electron");
   const ses = session.fromPartition(
-    (intercept ? "test-" : "persist:zana-metrics-") + key,
+    (intercept ? "test-" : "persist:zain-metrics-") + key,
     { cache: false },
   );
   ses.setPermissionRequestHandler((_wc, _p, cb) => cb(false));

@@ -7,8 +7,8 @@ const { execFileSync } = require("node:child_process");
 const { setTimeout: wait } = require("node:timers/promises");
 const { Gemini } = require("../app/gemini");
 const { readKey, defaults } = require("../app/providers");
-const profile = path.join(app.getPath("appData"), "Zana");
-const saved = process.argv.includes("--use-zana-connection");
+const profile = path.join(app.getPath("appData"), "Zain");
+const saved = process.argv.includes("--use-zain-connection");
 if (saved) app.setPath("userData", profile);
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch("disable-gpu-shader-disk-cache");
@@ -108,7 +108,7 @@ async function run() {
     provider: "gemini",
     model: config.models?.gemini || defaults.gemini,
     preferences: browser
-      ? "For a new tab, a named button, a video command or a scroll request call desktop once with a wait step. Zana handles the user's transcript locally."
+      ? "For a new tab, a named button, a video command or a scroll request call desktop once with a wait step. Zain handles the user's transcript locally."
       : "",
     ...(browser
       ? {

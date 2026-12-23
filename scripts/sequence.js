@@ -5,7 +5,7 @@ const wait = require("node:timers/promises").setTimeout;
 app.setPath(
   "userData",
   require("fs").mkdtempSync(
-    require("path").join(require("os").tmpdir(), "zana-seq-"),
+    require("path").join(require("os").tmpdir(), "zain-seq-"),
   ),
 );
 for (const k of Object.keys(process.env))
@@ -41,7 +41,7 @@ setTimeout(() => fail(Error("timeout")), 18000).unref();
     BrowserWindow.getAllWindows().find((w) =>
       w.webContents.getURL().endsWith(x),
     ).webContents;
-  const hub = find("zana.html"),
+  const hub = find("zain.html"),
     bar = find("bar.html");
   await hub.executeJavaScript("pilot.send('send','YouTube kholo')");
   await wait(350);

@@ -1,4 +1,4 @@
-# Builds Zana for Windows and macOS and attaches the files to a GitHub release.
+# Builds Zain for Windows and macOS and attaches the files to a GitHub release.
 # Push a tag such as v0.6.0, or select an existing tag from the Actions tab.
 name: Release
 
@@ -32,9 +32,9 @@ jobs:
           if gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/release.json"; then
             jq -e '.isDraft' "$RUNNER_TEMP/release.json"
           elif test -f "releases/$TAG.md"; then
-            gh release create "$TAG" --verify-tag --draft --title "Zana $TAG" --notes-file "releases/$TAG.md"
+            gh release create "$TAG" --verify-tag --draft --title "Zain $TAG" --notes-file "releases/$TAG.md"
           else
-            gh release create "$TAG" --verify-tag --draft --title "Zana $TAG" --generate-notes
+            gh release create "$TAG" --verify-tag --draft --title "Zain $TAG" --generate-notes
           fi
 
   windows:
@@ -58,11 +58,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          cp Zana-*-win-x64-Setup.exe Zana-Windows-Setup.exe
-          cp Zana-*-win-x64.zip Zana-Windows-Portable.zip
+          cp Zain-*-win-x64-Setup.exe Zain-Windows-Setup.exe
+          cp Zain-*-win-x64.zip Zain-Windows-Portable.zip
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            Zana-*-win-x64-Setup.exe Zana-*-win-x64-Setup.exe.blockmap latest.yml \
-            Zana-*-win-x64.zip Zana-Windows-Setup.exe Zana-Windows-Portable.zip
+            Zain-*-win-x64-Setup.exe Zain-*-win-x64-Setup.exe.blockmap latest.yml \
+            Zain-*-win-x64.zip Zain-Windows-Setup.exe Zain-Windows-Portable.zip
 
   mac:
     needs: release
@@ -89,9 +89,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          cp Zana-*-mac-arm64.dmg Zana-Mac-AppleSilicon.dmg
+          cp Zain-*-mac-arm64.dmg Zain-Mac-AppleSilicon.dmg
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            Zana-*-mac-arm64.dmg Zana-*-mac-arm64.zip latest-mac.yml Zana-Mac-AppleSilicon.dmg
+            Zain-*-mac-arm64.dmg Zain-*-mac-arm64.zip latest-mac.yml Zain-Mac-AppleSilicon.dmg
 
   publish:
     needs: [windows, mac]
@@ -105,8 +105,8 @@ jobs:
             jq -e --arg v "${TAG#v}" '
               .isDraft and
               ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] as $files |
-                (["Zana-\($v)-win-x64-Setup.exe", "Zana-\($v)-win-x64-Setup.exe.blockmap",
-                  "Zana-\($v)-win-x64.zip", "Zana-Windows-Setup.exe", "Zana-Windows-Portable.zip",
-                  "Zana-\($v)-mac-arm64.dmg", "Zana-\($v)-mac-arm64.zip", "Zana-Mac-AppleSilicon.dmg",
+                (["Zain-\($v)-win-x64-Setup.exe", "Zain-\($v)-win-x64-Setup.exe.blockmap",
+                  "Zain-\($v)-win-x64.zip", "Zain-Windows-Setup.exe", "Zain-Windows-Portable.zip",
+                  "Zain-\($v)-mac-arm64.dmg", "Zain-\($v)-mac-arm64.zip", "Zain-Mac-AppleSilicon.dmg",
                   "latest.yml", "latest-mac.yml"] - $files | length == 0))'
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

@@ -1,7 +1,7 @@
 {
-  "name": "zana",
-  "productName": "Zana",
-  "version": "0.9.4",
+  "name": "zain",
+  "productName": "Zain",
+  "version": "0.9.5",
   "private": true,
   "description": "Voice assistant for Windows and macOS in Hindi, English and Hinglish",
   "author": "zainpapi",
@@ -63,7 +63,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Zana listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Zain listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -114,7 +114,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Zana-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Zain-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -126,11 +126,11 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Zana-${version}-win-${arch}-Setup.exe",
-      "shortcutName": "Zana",
-      "uninstallDisplayName": "Zana"
+      "artifactName": "Zain-${version}-win-${arch}-Setup.exe",
+      "shortcutName": "Zain",
+      "uninstallDisplayName": "Zain"
     },
-    "productName": "Zana"
+    "productName": "Zain"
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",

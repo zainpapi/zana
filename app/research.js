@@ -42,7 +42,7 @@ async function read(source, query, signal, request) {
     redirect: "error",
     credentials: "omit",
     headers: {
-      "User-Agent": "ZanaDesktop/0.9 (https://github.com/zainpapi/zana)",
+      "User-Agent": "ZainDesktop/0.9 (https://github.com/zainpapi/zana)",
     },
   });
   if (!res.ok) throw Error("Source unavailable");
@@ -106,7 +106,7 @@ function report(job, slides) {
     (slides
       ? "html{scroll-snap-type:y proximity}article,header{min-height:85vh;scroll-snap-align:start;break-after:page;display:grid;align-content:center;font-size:clamp(18px,2vw,30px)}"
       : "") +
-    "</style><header><small>ZANA &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; " +
+    "</style><header><small>ZAIN &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; " +
     new Date(job.finished).toISOString().slice(0, 10) +
     "</small><h1>" +
     html(job.text) +
@@ -138,7 +138,7 @@ function report(job, slides) {
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function save(directory, content, kind) {
   const name =
-    "Zana-" +
+    "Zain-" +
     kind +
     "-" +
     randomUUID().slice(0, 8) +
@@ -163,7 +163,7 @@ async function draft(directory, job, to) {
   )
     throw Error("Enter one recipient address.");
   const file = job.document;
-  if (!file || !/^Zana-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
+  if (!file || !/^Zain-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
     throw Error("Save a report or slides first.");
   let bytes;
   try {
@@ -183,11 +183,11 @@ async function draft(directory, job, to) {
       "This file changed or disappeared. Save a fresh report before attaching it.",
     );
   }
-  const boundary = "zana_" + randomUUID();
+  const boundary = "zain_" + randomUUID();
   const mail = [
     "X-Unsent: 1",
     "To: " + to,
-    "Subject: Zana research report",
+    "Subject: Zain research report",
     "MIME-Version: 1.0",
     'Content-Type: multipart/mixed; boundary="' + boundary + '"',
     "",

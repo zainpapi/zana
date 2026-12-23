@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const delay = require("node:timers/promises").setTimeout;
 const dir = fs.mkdtempSync(
-  path.join(require("node:os").tmpdir(), "zana-check-"),
+  path.join(require("node:os").tmpdir(), "zain-check-"),
 );
 app.setPath("userData", dir);
 for (const k of Object.keys(process.env))
@@ -34,9 +34,9 @@ cp.spawn = (file, args, ...rest) => {
   }
   return spawn(file, args, ...rest);
 };
-const zana = require("../app/zana"),
-  start = zana.start;
-zana.start = (adapter) =>
+const zain = require("../app/zain"),
+  start = zain.start;
+zain.start = (adapter) =>
   start({
     ...adapter,
     dispatch: (op, text) => {
@@ -61,7 +61,7 @@ async function until(fn) {
   throw Error("Timed out " + fn);
 }
 (async () => {
-  const hub = await until(() => find("zana.html"));
+  const hub = await until(() => find("zain.html"));
   const js = (s) => hub.webContents.executeJavaScript(s);
   await until(() => js("document.getElementById('feed')?.children.length"));
   await js("document.querySelector('[data-start]').click()");
@@ -75,12 +75,12 @@ async function until(fn) {
       theme === "dark",
     );
     fs.writeFileSync(
-      "Zana-" + theme + ".png",
+      "Zain-" + theme + ".png",
       (await hub.webContents.capturePage()).toPNG(),
     );
   }
   await js("pilot.send('wake','local')");
-  mock.stdout.write("READY\nHEARD hey zana\nHEARD open notepad\n");
+  mock.stdout.write("READY\nHEARD hey zain\nHEARD open notepad\n");
   await until(() => routed.length === 1);
   mock.stdout.write("HEARD open calculator\n");
   await until(() => routed.length === 2);
@@ -100,13 +100,13 @@ async function until(fn) {
   await delay(350);
   console.log(await js("document.body.innerText.slice(-510)"));
   fs.writeFileSync(
-    "Zana.png",
+    "Zain.png",
     (await hub.webContents.capturePage()).toPNG(),
   );
   const bar = find("bar.html");
   const native = require("../app/native");
   assert.equal(typeof native.active, "function");
-  await js("pilot.send('send','label Zana test')");
+  await js("pilot.send('send','label Zain test')");
   await delay(550);
   assert(
     await js(
@@ -159,7 +159,7 @@ async function until(fn) {
       calls.push(req.url);
       res.setHeader("Content-Type", "application/json");
       if (req.url === "/v1/models")
-        return res.end(JSON.stringify({ data: [{ id: "zana-vision-test" }] }));
+        return res.end(JSON.stringify({ data: [{ id: "zain-vision-test" }] }));
       assert.equal(req.url, "/v1/chat/completions");
       const data = JSON.parse(Buffer.concat(chunks).toString());
       assert.equal(
@@ -180,7 +180,7 @@ async function until(fn) {
  [...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Connect').click();
  })()`);
   await until(() =>
-    view("document.body.innerText.includes('zana-vision-test')"),
+    view("document.body.innerText.includes('zain-vision-test')"),
   );
   assert.deepEqual(calls, ["/v1/models", "/v1/chat/completions"]);
   await view(
@@ -193,6 +193,6 @@ async function until(fn) {
   console.log(
     "Local endpoint discovery, synthetic image probe and selection passed",
   );
-  console.log("Zana DESKTOP PASS");
+  console.log("Zain DESKTOP PASS");
   app.exit(0);
 })().catch(fail);

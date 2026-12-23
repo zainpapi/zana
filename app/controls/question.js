@@ -84,17 +84,17 @@ function question(
   };
   if (action === "close_tab") {
     title = "Close browser tabs (" + step.text + ")?";
-    details = "Check for unsaved work. Zana will click the tab close button.";
+    details = "Check for unsaved work. Zain will click the tab close button.";
   } else if (action === "close_window") {
     title = "Close the " + step.text + " window?";
-    details = "Check for unsaved work. Zana will not force quit.";
+    details = "Check for unsaved work. Zain will not force quit.";
   } else if (action === "save_screenshot") {
     title = "Save a screenshot?";
     details =
       "Save the primary screen as a PNG in " +
       (step.text === "choose"
         ? "a folder you choose"
-        : step.text || "Pictures / Zana") +
+        : step.text || "Pictures / Zain") +
       ".";
   } else if (kind === "pay") {
     title = tr("Pay for this?");

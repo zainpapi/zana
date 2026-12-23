@@ -9,7 +9,7 @@ const {
   search,
   splitCommand,
   followUp,
-} = require("./zana-commands");
+} = require("./zain-commands");
 function chrome() {
   for (const key of ["ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"]) {
     const root = process.env[key];
@@ -60,24 +60,24 @@ const script = (name) =>
     .replace("app.asar" + path.sep, "app.asar.unpacked" + path.sep);
 const windows = process.platform === "win32";
 // The offline Freefall test needs the developer's Python environment.
-const labPython = path.resolve(__dirname, "../../.zana-env/Scripts/python.exe");
+const labPython = path.resolve(__dirname, "../../.zain-env/Scripts/python.exe");
 function start(adapter) {
   const { nativeTheme } = require("electron");
-  const themePath = path.join(app.getPath("userData"), "zana-theme.txt");
+  const themePath = path.join(app.getPath("userData"), "zain-theme.txt");
   const themes = ["system", "dark", "light"];
   try {
     const t = fs.readFileSync(themePath, "utf8");
     if (themes.includes(t)) nativeTheme.themeSource = t;
   } catch {}
-  // A soft chime tells the person Zana heard them, like a smart speaker.
-  const soundPath = path.join(app.getPath("userData"), "zana-sound.txt");
+  // A soft chime tells the person Zain heard them, like a smart speaker.
+  const soundPath = path.join(app.getPath("userData"), "zain-sound.txt");
   let sound = true;
   try {
     sound = fs.readFileSync(soundPath, "utf8") !== "off";
   } catch {}
   let listener,
     wakeState = "off",
-    // "live" or "local" while the person wants Hey Zana. An AI voice session
+    // "live" or "local" while the person wants Hey Zain. An AI voice session
     // pauses the listener; it comes back when that session ends.
     wakeMode = null,
     idle,
@@ -87,7 +87,7 @@ function start(adapter) {
     theme: nativeTheme.themeSource,
     wake: wakeState,
     sound,
-    // Hey Zana, dictation and spoken replies use Windows speech.
+    // Hey Zain, dictation and spoken replies use Windows speech.
     windows,
     lab: windows && fs.existsSync(labPython),
   });
@@ -95,10 +95,10 @@ function start(adapter) {
   function chime(kind = "on") {
     if (!sound || pulse.isDestroyed()) return;
     const now = Date.now();
-    // Hey Zana followed by the voice session starting is one moment, one sound.
+    // Hey Zain followed by the voice session starting is one moment, one sound.
     if (kind === "on" && now - chimed < 1500) return;
     chimed = now;
-    pulse.webContents.send("zana:chime", kind);
+    pulse.webContents.send("zain:chime", kind);
   }
   function disableWake() {
     clearTimeout(idle);
@@ -144,7 +144,7 @@ function start(adapter) {
           wakeState = cloud ? "armed" : "standby";
           notify(
             "wake",
-            cloud ? "Say Hey Zana to start AI voice" : "Say Hey Zana to wake",
+            cloud ? "Say Hey Zain to start AI voice" : "Say Hey Zain to wake",
           );
         };
         if (line === "READY") {
@@ -253,10 +253,10 @@ function start(adapter) {
     skipTaskbar: !!adapter.trayOnly,
     backgroundColor: "#090c16",
     autoHideMenuBar: true,
-    title: "Zana",
-    icon: path.join(__dirname, "../assets/zana.png"),
+    title: "Zain",
+    icon: path.join(__dirname, "../assets/zain.png"),
     webPreferences: {
-      preload: path.join(__dirname, "zana-preload.js"),
+      preload: path.join(__dirname, "zain-preload.js"),
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -328,7 +328,7 @@ function start(adapter) {
     if (kind === "mute" || kind === "unmute") chime(kind);
     if (kind === "ended") {
       chime("off");
-      // Hands-free: listen for Hey Zana again once the AI voice session ends.
+      // Hands-free: listen for Hey Zain again once the AI voice session ends.
       if (wakeMode && !listener && !w.isDestroyed())
         setTimeout(() => {
           if (
@@ -341,7 +341,7 @@ function start(adapter) {
         }, 900);
     }
     if (!w.isDestroyed())
-      w.webContents.send("zana:event", { kind, text, ...state() });
+      w.webContents.send("zain:event", { kind, text, ...state() });
     if (pulse.isDestroyed() || w.isDestroyed()) return;
     if (kind === "stop") {
       pulse.hide();
@@ -369,7 +369,7 @@ function start(adapter) {
       const a = require("electron").screen.getPrimaryDisplay().workArea;
       const [width, height] = pulse.getSize();
       pulse.setPosition(a.x + a.width - width - 8, a.y + a.height - height - 8);
-      pulse.webContents.send("zana:pulse", { kind, text });
+      pulse.webContents.send("zain:pulse", { kind, text });
       pulse.showInactive();
       clearTimeout(fade);
       // A question or a pause stays until the next event; news fades.
@@ -377,7 +377,7 @@ function start(adapter) {
       fade = setTimeout(
         () => {
           if (pulse.isDestroyed()) return;
-          pulse.webContents.send("zana:pulse", null);
+          pulse.webContents.send("zain:pulse", null);
           fade = setTimeout(() => pulse.isDestroyed() || pulse.hide(), 260);
         },
         keep ? 9000 : kind === "voice" || kind === "wake" ? 4200 : 3200,
@@ -435,7 +435,7 @@ function start(adapter) {
           enableWake(wakeMode === "live");
         return;
       }
-      if (text) w.webContents.send("zana:transcript", text.slice(0, 5000));
+      if (text) w.webContents.send("zain:transcript", text.slice(0, 5000));
       notify(
         text ? "dictated" : "error",
         text
@@ -520,7 +520,7 @@ function start(adapter) {
     if (dest === "query") {
       show();
       w.webContents.send(
-        "zana:transcript",
+        "zain:transcript",
         /google/i.test(text) ? "Google par " : "YouTube par ",
       );
       notify(
@@ -554,7 +554,7 @@ function start(adapter) {
     }
     return "blocked";
   }
-  ipcMain.handle("zana:action", async (e, op, data) => {
+  ipcMain.handle("zain:action", async (e, op, data) => {
     if (
       w.isDestroyed() ||
       e.sender !== w.webContents ||
@@ -571,7 +571,7 @@ function start(adapter) {
       return;
     }
     if (op === "studio") {
-      if (!w.isFocused()) return "Bring Zana to the front to manage tasks.";
+      if (!w.isFocused()) return "Bring Zain to the front to manage tasks.";
       try {
         await adapter.studio(data);
         return state();
@@ -736,7 +736,7 @@ function start(adapter) {
     else if (windows && !adapter.trayOnly) w.minimize();
     notify("ready", "Windows controller ready");
   });
-  w.loadFile(path.join(__dirname, "zana.html"));
+  w.loadFile(path.join(__dirname, "zain.html"));
   const occupied = () =>
     !!(openingPage || lab || dictation || pending || speaker);
   return {

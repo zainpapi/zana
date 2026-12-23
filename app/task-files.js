@@ -70,11 +70,11 @@ class TaskFiles {
         ? directory
         : folder
           ? this.folder(folder)
-          : path.join(this.folder("pictures"), "Zana");
+          : path.join(this.folder("pictures"), "Zain");
     signal.throwIfAborted();
     await fs.mkdir(dir, { recursive: true });
     const name =
-      "Zana-" +
+      "Zain-" +
       new Date().toISOString().replace(/[:.]/g, "-") +
       "-" +
       randomUUID().slice(0, 6) +

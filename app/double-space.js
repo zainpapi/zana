@@ -1,5 +1,5 @@
-// Two quick taps on the space bar turn Zana on, and off again. One tap on
-// its own mutes Zana while it listens. This only watches: every space still
+// Two quick taps on the space bar turn Zain on, and off again. One tap on
+// its own mutes Zain while it listens. This only watches: every space still
 // reaches the app in front.
 //
 // A tap counts when the space bar is pressed briefly with no modifier held,

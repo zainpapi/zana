@@ -1,4 +1,4 @@
-# Testing Zana
+# Testing Zain
 
 Run `npm ci` and then `npm test`. The same tests run with `npm run check`.
 To run individual files with Node, run `npm run test:fixtures` once after installing dependencies.
@@ -7,12 +7,12 @@ To run individual files with Node, run `npm run test:fixtures` once after instal
 
 The published timing, scoring, cost, demo, design and language examples use
 [the original MIT-licensed snapshot](https://github.com/saadkamal/opensky/tree/8ffbe2c883efc585fba64ecfbaec617b4bfb1991).
-Zana checks its own command parser, provider defaults, design tokens, stylesheet
+Zain checks its own command parser, provider defaults, design tokens, stylesheet
 counts, README links and animated demo separately from the archived documents.
 
 The test setup uses Git and tar. It reads the pinned commit from a local Git
 checkout at `../opensky-review` or the directory specified by
-`ZANA_REFERENCE_ROOT`. With neither available it fetches that revision into
+`ZAIN_REFERENCE_ROOT`. With neither available it fetches that revision into
 a temporary bare repository on the first run. For offline tests, point the
 variable at a checkout containing the pinned commit. Files are cached under
 `node_modules/.cache` with the upstream license. They are excluded from the
@@ -60,7 +60,7 @@ after `check-gemini-mic.js`.
 
 ## Optional live voice tests
 
-`node scripts/start.js scripts/check-live-voice.js --use-zana-connection`
+`node scripts/start.js scripts/check-live-voice.js --use-zain-connection`
 uses the configured Gemini connection and consumes API quota. Add `--hinglish`
 for the second set of phrases. These checks use synthetic speech and a
 test image. They record the requested actions without executing them.

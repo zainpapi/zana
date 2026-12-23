@@ -276,7 +276,7 @@ test("remeasuring earlier windows detects a resize and rolls back the entire lay
   assert.equal(restored, 2);
 });
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zana-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zain-test-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
@@ -328,9 +328,9 @@ test("only validated window routines are learned and only explicit saves enable 
 test("corrections override remembered values and explicit browser names win", async (t) => {
   const reload = setup(t),
     st = reload();
-  await st.command(st.parse("remember that my project is Zana"));
-  await st.command(st.parse("actually my project is Zana"));
-  assert.equal(await reload().command(st.parse("what is my project?")), "Zana");
+  await st.command(st.parse("remember that my project is Zain"));
+  await st.command(st.parse("actually my project is Zain"));
+  assert.equal(await reload().command(st.parse("what is my project?")), "Zain");
   await st.command(st.parse("remember my preferred browser is Edge"));
   assert.equal(st.foreground("open six browser windows").browser, "edge");
   assert.equal(st.foreground("open six brave windows").browser, "brave");
@@ -349,7 +349,7 @@ test("without a secure keyring personal state remains in memory", async (t) => {
     storage: { isEncryptionAvailable: () => false },
     timer: false,
   });
-  await st.command({ op: "remember", name: "project", text: "Zana" });
+  await st.command({ op: "remember", name: "project", text: "Zain" });
   assert.deepEqual(fs.readdirSync(directory), []);
 });
 const response = (url) =>

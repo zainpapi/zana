@@ -18,7 +18,7 @@ let prefs,
   hint = "",
   over = false,
   voice = false,
-  // One tap on Space mutes Zana while it listens.
+  // One tap on Space mutes Zain while it listens.
   muted = false,
   audioReady = false,
   busy = false,

@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { search, translateCommand } = require("../app/zana-commands");
+const { search, translateCommand } = require("../app/zain-commands");
 const { local } = require("../app/commands");
 test("Google Chrome commands avoid web search", () => {
   for (const command of ["Google Chrome band kar de", "Google Chrome kholo"])
@@ -32,7 +32,7 @@ test("Hinglish and Hindi shortcuts", () => {
   for (const [phrase, action, text] of [
     ["Notepad kholo", "open", "notepad"],
     ["Chrome kholo", "open", "chrome"],
-    ["Zana, likho Hello", "type", "Hello"],
+    ["Zain, likho Hello", "type", "Hello"],
     ["लिखो नमस्ते", "type", "नमस्ते"],
     ["agla tab", "press", "ctrl+tab"],
   ]) {
@@ -119,12 +119,12 @@ test("a channel opens a search for channels, and usme is not searched", () => {
 });
 
 test("a chained command splits once, after a command of its own", () => {
-  const { splitCommand, followUp } = require("../app/zana-commands");
+  const { splitCommand, followUp } = require("../app/zain-commands");
   assert.deepEqual(splitCommand("Notepad kholo aur usme hello likho"), [
     "Notepad kholo",
     "usme hello likho",
   ]);
-  assert.deepEqual(splitCommand("Hey Zana, Chrome kholo phir YouTube kholo"), [
+  assert.deepEqual(splitCommand("Hey Zain, Chrome kholo phir YouTube kholo"), [
     "Chrome kholo",
     "YouTube kholo",
   ]);

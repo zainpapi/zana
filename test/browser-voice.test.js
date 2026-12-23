@@ -78,8 +78,8 @@ test("new tabs accept Hindi, Hinglish and mixed script without swallowing a foll
         "https://www.google.com/search?q=coffee",
       ],
       [
-        "naye tab mein jaakar Google par Zana search karo",
-        "https://www.google.com/search?q=zana",
+        "naye tab mein jaakar Google par Zain search karo",
+        "https://www.google.com/search?q=zain",
       ],
       ["open github in a new tab", "https://github.com/"],
       ["naye tab mein example.com kholo", "https://example.com/"],

@@ -88,7 +88,7 @@ function wheelCommand(text) {
 }
 
 // Require an explicit video target for media playback. Bare "pause", "mute"
-// or "stop" belong to Zana's own microphone and session controls.
+// or "stop" belong to Zain's own microphone and session controls.
 function browserControl(text) {
   const phrase = text
     .replace(/^(?:can you |could you |would you |please )/, "")
