@@ -11,7 +11,7 @@ Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
 <img src="media/zain-demo.gif" width="840" alt="Zain dashboard, the Hey Zain voice settings, Connections and the floating bar taking a command." />
 
-<sub>Zain v0.9.7 based on Jiwa v0.9.3</sub>
+<sub>Zain v0.9.8 based on Jiwa v0.9.3</sub>
 
 </div>
 
@@ -79,7 +79,7 @@ npm test                     # run the tests
 npx electron-builder --win   # build the Windows installer into dist/
 ```
 
-See [Testing Zain](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.7` starts the [Windows and Mac release workflow](.github/workflows/release.yml). Write release notes in `releases/vX.Y.Z.md` before you push the tag. See [releases/README.md](releases/README.md).
+See [Testing Zain](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.8` starts the [Windows and Mac release workflow](.github/workflows/release.yml). Write release notes in `releases/vX.Y.Z.md` before you push the tag. See [releases/README.md](releases/README.md).
 
 ## Credits and license
 
