@@ -51,7 +51,7 @@ function compile({ name, source, target, flags, builds, output }) {
   const options = [
     ...shared,
     ...(platform === "win32" ? windows : mac),
-    "-DOPENSKY_TARGET=" + target,
+    "-DZAIN_TARGET=" + target,
     "-DCMAKE_PROJECT_INCLUDE=" + join(recipe, "parent.cmake"),
     ...flags,
   ];
@@ -70,7 +70,7 @@ function compile({ name, source, target, flags, builds, output }) {
     fs.readFileSync(stamp, "utf8") === id
   )
     return console.log(name + " is up to date in " + output);
-  const work = fs.mkdtempSync(join(tmpdir(), "opensky-build-"));
+  const work = fs.mkdtempSync(join(tmpdir(), "zain-build-"));
   try {
     const checkout = join(work, "source");
     fs.mkdirSync(checkout);

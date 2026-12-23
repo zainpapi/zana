@@ -43,7 +43,7 @@ In hands-free mode Zain uploads and sends as soon as you ask, so name the recipi
 - **Your API key stays on your computer.** It is encrypted with your operating system's secure storage and never leaves your machine except to talk to the AI provider you chose. It is never part of this repository.
 - **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start.
 - **"Hey Zain"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake Zain.
-- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zain acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want Zain to ask first.
+- **Zain asks before every click and keystroke by default.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zain acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and choose **Hands-free** under **Connections → Approvals** if you want Zain to act without asking.
 - Live AI providers charge for usage. Check your provider's pricing.
 
 Read [Analytics](../ANALYTICS.md) for the list of events and [Security](../SECURITY.md) for the review rules.

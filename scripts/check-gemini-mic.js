@@ -17,7 +17,7 @@ app.commandLine.appendSwitch("use-fake-device-for-media-stream");
 app.commandLine.appendSwitch("use-fake-ui-for-media-stream");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 for (const name of Object.keys(process.env))
-  if (/API_KEY|^OPENSKY_/.test(name)) delete process.env[name];
+  if (/API_KEY|^ZAIN_/.test(name)) delete process.env[name];
 process.env.GEMINI_API_KEY = "test-only";
 fs.writeFileSync(path.join(dir, "zain-sound.txt"), "off");
 fs.writeFileSync(

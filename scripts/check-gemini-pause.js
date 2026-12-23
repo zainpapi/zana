@@ -20,7 +20,7 @@ app.commandLine.appendSwitch("use-fake-device-for-media-stream");
 app.commandLine.appendSwitch("use-fake-ui-for-media-stream");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 for (const k of Object.keys(process.env))
-  if (/API_KEY|^OPENSKY_/.test(k)) delete process.env[k];
+  if (/API_KEY|^ZAIN_/.test(k)) delete process.env[k];
 fs.writeFileSync(
   path.join(dir, "preferences.json"),
   JSON.stringify({

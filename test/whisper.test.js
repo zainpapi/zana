@@ -208,7 +208,7 @@ test("speech uses the packaged server, restarts it and explains a failure", asyn
 });
 
 test("an incomplete installation falls back to a separate server", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-speech-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zain-speech-"));
   try {
     for (const platform of ["darwin", "win32"]) {
       const server = new WhisperServer(dir, { platform });

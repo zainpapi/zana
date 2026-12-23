@@ -8,7 +8,7 @@ const dir = fs.mkdtempSync(
 );
 app.setPath("userData", dir);
 for (const k of Object.keys(process.env))
-  if (/API_KEY|^OPENSKY_/.test(k)) delete process.env[k];
+  if (/API_KEY|^ZAIN_/.test(k)) delete process.env[k];
 const fail = (e) => {
   console.error(e);
   app.exit(1);

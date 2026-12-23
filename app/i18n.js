@@ -1496,8 +1496,8 @@ const simplifiedChinese = {
   "Use a Gemini API key from Google AI Studio.":
     "请使用在 Google AI Studio 获取的 Gemini API 密钥。",
 
-  "Unlock the system key store or set both OPENSKY_CUSTOM_BASE_URL and OPENSKY_CUSTOM_API_KEY.":
-    "请解锁系统密钥库，或同时设置 OPENSKY_CUSTOM_BASE_URL 和 OPENSKY_CUSTOM_API_KEY。",
+  "Unlock the system key store or set both ZAIN_CUSTOM_BASE_URL and ZAIN_CUSTOM_API_KEY.":
+    "请解锁系统密钥库，或同时设置 ZAIN_CUSTOM_BASE_URL 和 ZAIN_CUSTOM_API_KEY。",
   "Unexpected sign-in location.": "登录地址异常。",
   "Sign-in timed out. Try again.": "登录超时，请重试。",
   "Sign-in was cancelled.": "登录已取消。",
@@ -2259,8 +2259,8 @@ const traditionalChinese = {
   "Use a Gemini API key from Google AI Studio.":
     "請使用從 Google AI Studio 取得的 Gemini API 金鑰。",
 
-  "Unlock the system key store or set both OPENSKY_CUSTOM_BASE_URL and OPENSKY_CUSTOM_API_KEY.":
-    "請解鎖系統金鑰庫，或同時設定 OPENSKY_CUSTOM_BASE_URL 和 OPENSKY_CUSTOM_API_KEY。",
+  "Unlock the system key store or set both ZAIN_CUSTOM_BASE_URL and ZAIN_CUSTOM_API_KEY.":
+    "請解鎖系統金鑰庫，或同時設定 ZAIN_CUSTOM_BASE_URL 和 ZAIN_CUSTOM_API_KEY。",
   "Unexpected sign-in location.": "登入網址異常。",
   "Sign-in timed out. Try again.": "登入逾時，請再試一次。",
   "Sign-in was cancelled.": "已取消登入。",

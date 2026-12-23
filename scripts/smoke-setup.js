@@ -34,7 +34,7 @@ module.exports = async function checkSetup({
   await title("Your computer, by voice");
   assert(await run("document.body.scrollWidth <= innerWidth"));
   // Opening Opensky again leads back here, not to a bar that can't do much.
-  app.emit("second-instance", {}, ["opensky"], "", { waylandOnly: false });
+  app.emit("second-instance", {}, ["zain"], "", { waylandOnly: false });
   assert(win.isVisible() && !bar.isVisible());
 
   // Only setup's own page can move it, start listening or draw the guide.

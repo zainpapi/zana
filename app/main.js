@@ -17,13 +17,13 @@ const {
 } = require("electron");
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
-const waylandOnly = process.env.OPENSKY_WAYLAND_LOCAL === "1";
+const waylandOnly = process.env.ZAIN_WAYLAND_LOCAL === "1";
 const linux = process.platform === "linux";
 const driver = linux ? require("./linux").linux() : require("./native");
 const { wayland } = driver;
 if (waylandOnly && !wayland) {
   console.error(
-    "OPENSKY_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
+    "ZAIN_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
   );
   return app.exit(1);
 }
@@ -317,7 +317,7 @@ const packagedPrograms = (name) =>
         (mac ? "mac" : "win") + "-" + process.arch,
       );
 function packagedWhisper() {
-  if (linux || process.env.OPENSKY_WHISPER_PORT) return;
+  if (linux || process.env.ZAIN_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
   // Zain's small installers intentionally omit the optional voice pack.
@@ -577,9 +577,11 @@ const guard = new Guard({
   reviewMode,
   patchMatches: comparePatch,
 });
-// Zain is hands-free unless someone chose to review actions in Settings.
+const reviewModes = ["matters", "all", "clicks", "never"];
+// Zain asks before every click and keystroke unless someone chose another
+// level in Settings.
 function reviewMode() {
-  return config.reviewMode || "never";
+  return reviewModes.includes(config.reviewMode) ? config.reviewMode : "all";
 }
 // The answer to a question is always recognized on this computer. Without a
 // speech server here, people click or use the keys. It never goes to an AI.
@@ -2518,7 +2520,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         if (token !== epoch) return;
         const file = path.join(
           app.getPath("videos"),
-          "Opensky-" + Date.now() + ".webm",
+          "Zain-" + Date.now() + ".webm",
         );
         await fs.promises.writeFile(file, Buffer.from(data));
         result = localOnly
@@ -4212,7 +4214,7 @@ else
         slow: true,
         ...config,
         onboarded: true,
-        reviewMode: config.reviewMode || "never",
+        reviewMode: reviewMode(),
       };
     session.defaultSession.setDisplayMediaRequestHandler(
       async (req, callback) => {

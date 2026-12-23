@@ -31,6 +31,9 @@ jobs:
           test "$TAG" = "v$(node -p 'require("./package.json").version')"
           if gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/release.json"; then
             jq -e '.isDraft' "$RUNNER_TEMP/release.json"
+            if test -f "releases/$TAG.md"; then
+              gh release edit "$TAG" --notes-file "releases/$TAG.md"
+            fi
           elif test -f "releases/$TAG.md"; then
             gh release create "$TAG" --verify-tag --draft --title "Zain $TAG" --notes-file "releases/$TAG.md"
           else

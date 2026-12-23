@@ -11,7 +11,7 @@ Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
 <img src="media/zain-demo.gif" width="840" alt="Zain dashboard, the Hey Zain voice settings, Connections and the floating bar taking a command." />
 
-<sub>Zain v0.9.6 based on Jiwa v0.9.3</sub>
+<sub>Zain v0.9.7 based on Jiwa v0.9.3</sub>
 
 </div>
 
@@ -22,7 +22,7 @@ Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
 [Windows portable ZIP](https://github.com/zainpapi/zana/releases/latest/download/Zain-Windows-Portable.zip) · [All releases](https://github.com/zainpapi/zana/releases) · [Installation & permissions](docs/guide.md#first-launch)
 
-<sub>Windows 10/11 x64 (unsigned) · Apple silicon Mac (not notarized). You must publish the first release before these links work.</sub>
+<sub>Windows 10/11 x64 (unsigned) · Apple silicon Mac (not notarized).</sub>
 
 ## What you can do
 
@@ -63,7 +63,7 @@ On Mac, use the microphone or type on Home. See the [desktop guide](docs/guide.m
 - **Your API key stays on your computer.** It is encrypted with your operating system's secure storage and never leaves your machine except to talk to the AI provider you chose. It is never part of this repository.
 - **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start.
 - **"Hey Zain"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake Zain.
-- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zain acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want Zain to ask first.
+- **Zain asks before every click and keystroke by default.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Zain acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and choose **Hands-free** under **Connections → Approvals** if you want Zain to act without asking.
 - Live AI providers charge for usage. Check your provider's pricing.
 
 ## Build from source
@@ -79,7 +79,7 @@ npm test                     # run the tests
 npx electron-builder --win   # build the Windows installer into dist/
 ```
 
-See [Testing Zain](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.6` starts the [Windows and Mac release workflow](.github/workflows/release.yml).
+See [Testing Zain](TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.7` starts the [Windows and Mac release workflow](.github/workflows/release.yml). Write release notes in `releases/vX.Y.Z.md` before you push the tag. See [releases/README.md](releases/README.md).
 
 ## Credits and license
 

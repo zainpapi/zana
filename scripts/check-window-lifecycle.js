@@ -34,7 +34,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(path.join(profile, "zain-sound.txt"), "off");
 for (const key of Object.keys(process.env)) {
-  if (/API_KEY|^OPENSKY_/.test(key)) delete process.env[key];
+  if (/API_KEY|^ZAIN_/.test(key)) delete process.env[key];
 }
 const fail = (err) => {
   console.error(err);

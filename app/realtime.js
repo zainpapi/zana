@@ -66,7 +66,7 @@ class Live {
     Object.assign(this, callbacks);
     this.generation = 0;
     this.queue = [];
-    const model = this.model || process.env.OPENSKY_MODEL || "gpt-realtime-2.1";
+    const model = this.model || process.env.ZAIN_MODEL || "gpt-realtime-2.1";
     this.ws = new Socket(
       "wss://api.openai.com/v1/realtime?model=" + encodeURIComponent(model),
       {

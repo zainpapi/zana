@@ -12,6 +12,30 @@ const {
 const { linux } = require("../app/linux");
 const { permissions } = require("../app/permissions");
 
+// The Windows Store "python" alias exists but cannot start Python. Find one
+// that runs before using it for the helper tests.
+function python3() {
+  const candidates =
+    process.platform === "win32"
+      ? [["python"], ["python3"], ["py", "-3"]]
+      : [["python3"], ["python"]];
+  for (const candidate of candidates) {
+    const probe = spawnSync(
+      candidate[0],
+      [
+        ...candidate.slice(1),
+        "-I",
+        "-B",
+        "-c",
+        "import sys; raise SystemExit(0 if sys.version_info[0] == 3 else 1)",
+      ],
+      { timeout: 10000, windowsHide: true },
+    );
+    if (!probe.error && probe.status === 0) return candidate;
+  }
+  return null;
+}
+
 // A stand-in for gnome-portal.py. It answers each request with reply().
 function helper(reply) {
   const started = [];
@@ -94,12 +118,18 @@ test("recording on the secondary display never guesses a source", () => {
 });
 
 test("the portal confirms movement before allowing a click", (t) => {
+  const python = python3();
+  if (!python) return t.skip("Python 3 is unavailable");
   const result = spawnSync(
-    process.platform === "win32" ? "python" : "python3",
-    ["-I", "-B", path.join(__dirname, "gnome-pointer.py")],
+    python[0],
+    [
+      ...python.slice(1),
+      "-I",
+      "-B",
+      path.join(__dirname, "gnome-pointer.py"),
+    ],
     { timeout: 10000 },
   );
-  if (result.error?.code === "ENOENT") return t.skip("Python 3 is unavailable");
   assert.equal(result.status, 0, String(result.stderr));
 });
 

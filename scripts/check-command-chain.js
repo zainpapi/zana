@@ -20,7 +20,7 @@ fs.writeFileSync(
   }),
 );
 for (const key of Object.keys(process.env))
-  if (/API_KEY|^OPENSKY_/.test(key)) delete process.env[key];
+  if (/API_KEY|^ZAIN_/.test(key)) delete process.env[key];
 process.env.GEMINI_API_KEY = "test-only";
 dialog.showErrorBox = (title, text) => {
   console.error(title, text);

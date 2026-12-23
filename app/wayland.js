@@ -16,7 +16,7 @@ function focused(node) {
 }
 
 function waylandCommands(env, exec) {
-  if (env.OPENSKY_WAYLAND_LOCAL !== "1" || !env.WAYLAND_DISPLAY) return;
+  if (env.ZAIN_WAYLAND_LOCAL !== "1" || !env.WAYLAND_DISPLAY) return;
   const desktops = (env.XDG_CURRENT_DESKTOP || "").toLowerCase().split(":");
   const niri = desktops.includes("niri");
   const sway = desktops.includes("sway");

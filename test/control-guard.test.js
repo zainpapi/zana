@@ -249,11 +249,12 @@ test("an approval applies once to the original target and cannot come from model
 });
 test("action approval level is saved and never changes by itself", () => {
   const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
-  // Zain is hands-free unless someone chose to review actions.
-  assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "never");
+  // A new setup asks before every click and keystroke unless someone chose
+  // another level.
+  assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "all");
   assert.equal(
     saveConfig({ onboarded: true }, prefs, {}, {}).reviewMode,
-    "never",
+    "all",
   );
   // Someone who chose to be asked every time keeps that.
   assert.equal(
@@ -347,10 +348,16 @@ test("action approval levels ask for the selected subset of actions", async () =
     }
   }
   for (const reviewMode of [undefined, () => "bogus"]) {
-    const { guard, events } = setup({ reviewMode });
-    await guard.observe("before");
-    await guard.before(click, noop);
-    assert(events.includes("ask"));
+    for (const step of [
+      click,
+      { action: "press", text: "enter" },
+      { action: "type", text: "text" },
+    ]) {
+      const { guard, events } = setup({ reviewMode });
+      await guard.observe("before");
+      await guard.before(step, noop);
+      assert(events.includes("ask"), step.action);
+    }
   }
 });
 test("reducing model prompts never waives sensitive workflow approvals", async () => {

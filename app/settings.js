@@ -397,12 +397,12 @@ const pages = {
             value: "matters",
             title: tr("Only when it matters"),
             detail: tr("Moving, sending, buying, deleting or recording."),
-            badge: tr("Suggested"),
           },
           {
             value: "all",
             title: tr("Every click and keystroke"),
             detail: tr("Slower. You approve each step."),
+            badge: tr("Suggested"),
           },
           {
             value: "never",

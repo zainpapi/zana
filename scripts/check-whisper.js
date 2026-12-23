@@ -61,7 +61,7 @@ async function main() {
 
   // Simulate a crash. The parent gets no chance to clean up after itself.
   const parent = fork(__filename, [folder], {
-    env: { ...process.env, OPENSKY_WHISPER_PARENT: "1" },
+    env: { ...process.env, ZAIN_WHISPER_PARENT: "1" },
   });
   const pid = await new Promise((resolve, reject) => {
     parent.once("message", resolve);
@@ -90,7 +90,7 @@ async function parent() {
   process.send(server.child.pid);
   setInterval(() => {}, 1000);
 }
-(process.env.OPENSKY_WHISPER_PARENT ? parent() : main()).catch((e) => {
+(process.env.ZAIN_WHISPER_PARENT ? parent() : main()).catch((e) => {
   console.error(e);
   process.exit(1);
 });

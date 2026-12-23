@@ -34,7 +34,7 @@ const variables = {
   api: "OPENAI_API_KEY",
   vercel: "AI_GATEWAY_API_KEY",
   deepseek: "DEEPSEEK_API_KEY",
-  custom: "OPENSKY_CUSTOM_API_KEY",
+  custom: "ZAIN_CUSTOM_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
   trustedrouter: "TRUSTEDROUTER_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
@@ -45,7 +45,7 @@ const variables = {
 function takeProviderEnvironment(env) {
   const settings = Object.create(null);
   const names = new Set(Object.values(variables));
-  for (const name of [...names, "OPENSKY_CUSTOM_BASE_URL", "OPENSKY_MODEL"]) {
+  for (const name of [...names, "ZAIN_CUSTOM_BASE_URL", "ZAIN_MODEL"]) {
     if (env[name] !== undefined) settings[name] = env[name];
   }
   // Windows names are case-insensitive. A spread copy of process.env isn't.
@@ -92,15 +92,15 @@ function modelSettings(config, env = process.env) {
   return {
     ...defaults,
     ollama: config.model || defaults.ollama,
-    api: env.OPENSKY_MODEL || defaults.api,
+    api: env.ZAIN_MODEL || defaults.api,
     ...config.models,
   };
 }
 // A custom key only applies to its configured root, including any tenant path.
 function customEnvRoot(env) {
-  if (!env.OPENSKY_CUSTOM_API_KEY || !env.OPENSKY_CUSTOM_BASE_URL) return "";
+  if (!env.ZAIN_CUSTOM_API_KEY || !env.ZAIN_CUSTOM_BASE_URL) return "";
   try {
-    return normalizeBaseUrl(env.OPENSKY_CUSTOM_BASE_URL);
+    return normalizeBaseUrl(env.ZAIN_CUSTOM_BASE_URL);
   } catch {
     return "";
   }
@@ -157,7 +157,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
   if (liveModels[id] && !liveModels[id].includes(model))
     throw Error("Select a supported Gemini Live model.");
   // The approval level belongs to the person, not to the AI. Switching AI
-  // keeps it, so hands-free stays hands-free.
+  // keeps the person's choice. A new setup starts with review on.
   const customRoot = id === "custom" ? normalizeBaseUrl(prefs.baseUrl) : null;
   const next = {
     ...config,
@@ -168,7 +168,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
       ? prefs.reviewMode
       : reviewModes.includes(config.reviewMode)
         ? config.reviewMode
-        : "never",
+        : "all",
     shareControls: id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
@@ -235,7 +235,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
       )
         throw Error(
           id === "custom"
-            ? "Unlock the system key store or set both OPENSKY_CUSTOM_BASE_URL and OPENSKY_CUSTOM_API_KEY."
+            ? "Unlock the system key store or set both ZAIN_CUSTOM_BASE_URL and ZAIN_CUSTOM_API_KEY."
             : "Unlock the system key store or set " + variables[id] + ".",
         );
       const secret = id === "custom" ? next.customBaseUrl + "\n" + key : key;

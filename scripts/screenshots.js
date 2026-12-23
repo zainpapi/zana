@@ -4,21 +4,21 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gallery-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zain-gallery-"));
 app.setPath("userData", dir);
 app.setVersion(require("../package.json").version);
 app.getPreferredSystemLanguages = () => ["en-US"];
 for (const name of [
   "OPENAI_API_KEY",
   "AI_GATEWAY_API_KEY",
-  "OPENSKY_CUSTOM_API_KEY",
-  "OPENSKY_CUSTOM_BASE_URL",
+  "ZAIN_CUSTOM_API_KEY",
+  "ZAIN_CUSTOM_BASE_URL",
   "OPENROUTER_API_KEY",
   "DEEPSEEK_API_KEY",
   "TRUSTEDROUTER_API_KEY",
   "GEMINI_API_KEY",
   "HYPRLAND_INSTANCE_SIGNATURE",
-  "OPENSKY_MODEL",
+  "ZAIN_MODEL",
 ])
   delete process.env[name];
 const output =

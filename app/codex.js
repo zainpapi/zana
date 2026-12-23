@@ -138,8 +138,8 @@ class Server {
   async account() {
     await this.request("initialize", {
       clientInfo: {
-        name: "opensky",
-        title: "Opensky",
+        name: "zain",
+        title: "Zain",
         version: require("../package.json").version,
       },
       capabilities: { experimentalApi: true },

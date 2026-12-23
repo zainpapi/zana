@@ -3,7 +3,7 @@ const os = require("node:os");
 const path = require("node:path");
 const LOGIN_FLAG = "--login";
 const unavailable = "Start at login is available in the installed app.";
-const marker = "X-Opensky-Managed=true";
+const marker = "X-Zain-Managed=true";
 
 // Quote one Exec argument for a desktop entry. The freedesktop spec reserves
 // backslash, quotes, backticks and dollar signs inside quotes, and every
@@ -62,7 +62,7 @@ class Login {
       env.XDG_CONFIG_HOME && path.isAbsolute(env.XDG_CONFIG_HOME)
         ? env.XDG_CONFIG_HOME
         : path.join(home, ".config");
-    this.file = path.join(config, "autostart", "opensky.desktop");
+    this.file = path.join(config, "autostart", "zain.desktop");
   }
   available() {
     if (this.platform === "linux") return true;
@@ -150,13 +150,13 @@ class Login {
           [
             "[Desktop Entry]",
             "Type=Application",
-            "Name=Opensky",
+            "Name=Zain",
             "Comment=Control your desktop by voice or text",
             "Exec=" +
               entryValue(
                 command(this.execPath, this.defaultApp, this.argv, this.env),
               ),
-            "Icon=opensky",
+            "Icon=zain",
             "Terminal=false",
             "X-GNOME-Autostart-enabled=true",
             marker,

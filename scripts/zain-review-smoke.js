@@ -22,7 +22,7 @@ app.whenReady().then(async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => fail(new Error("Panel timeout")), 8000);
     let shown = false;
-    ipcMain.once("opensky:painted", () => setImmediate(() => {
+    ipcMain.once("zain:painted", () => setImmediate(() => {
       assert.ok(shown && reviewing());
       assert.equal(starts, listen === start ? 1 : 0);
       controller.abort();

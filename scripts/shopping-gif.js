@@ -23,7 +23,7 @@ function caption(file, symbol, text, width) {
   fs.writeFileSync(file, image.render().asPng());
 }
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gif-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "zain-gif-"));
 try {
   const ask = path.join(tmp, "ask.png");
   const answer = path.join(tmp, "answer.png");

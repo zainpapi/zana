@@ -78,7 +78,12 @@ function prepare() {
     git("archive", "--format=tar", "-o", archive, revision, "--", ...inputs);
     const data = path.join(dir, "data");
     fs.mkdirSync(data);
-    execFileSync("tar", ["-xf", archive, "-C", data], { windowsHide: true });
+    // Windows GNU tar mangles drive letters in -f and -C paths, so extract
+    // from the data folder with a relative archive name.
+    execFileSync("tar", ["-xf", "../" + path.basename(archive)], {
+      cwd: data,
+      windowsHide: true,
+    });
     fs.renameSync(data, root);
     console.log("Installed test fixtures for " + revision);
   } finally {
